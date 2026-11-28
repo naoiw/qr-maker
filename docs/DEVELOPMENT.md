@@ -8,7 +8,7 @@ Node.js 26 / pnpm 9.14.2 を使用します。pnpmが未導入の場合は `npm 
 - `main` を本番ブランチにします。
 - 短命ブランチを作り、PRでmainへ統合します。
 - 必要な場合だけ `develop` を導入し、本番/プレビューを分離します。
-- PR前に `pnpm lint`、`pnpm typecheck`、`pnpm build` を実行します。
+- PR前に `pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm build` を実行します。
 - 依存変更後にはlockfileを更新し、CIでは `pnpm install --frozen-lockfile` を使用します。
 
 ## 新しいリポジトリを作ったら
@@ -73,3 +73,39 @@ on:
 `.github/dependabot.yml` はこのテンプレートから作成した新規リポジトリにも複製されます。pnpm管理の依存は `package-ecosystem: npm` で更新確認し、minor/patchのみグループ化、majorは個別PRにします。GitHub Actionsも月次確認します。**自動マージはしません**。
 
 GitHub Settings → Advanced Security で `Dependency graph`、`Dependabot alerts`、`Dependabot security updates` が有効か確認します。共通workflowの参照SHA変更は、`naoiw/.github` の新しいリリースと動作検証を確認してから採用します。
+
+## QR Makerのリリース検証
+
+```sh
+pnpm install --frozen-lockfile
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm dev
+```
+
+| 確認項目 | 期待結果 |
+| --- | --- |
+| 空文字 | QRを表示せずPNG保存は無効 |
+| hello | Version 1、21 × 21 |
+| URL、日本語、絵文字、改行、前後の空白 | 入力を変更せず生成し、読み取り結果が一致 |
+| a を18文字 | Version 2以上の最小バージョン |
+| a を2,953文字 / 2,954文字 | Version 40 / 容量超過エラー |
+| 1 を7,089文字 / 7,090文字 | Version 40 / 容量超過エラー |
+| 容量超過後に短い文字列に変更 | エラーが消え、正しいQRが再表示される |
+| PNG保存 | qr-code.png、512px以上の正方形、4モジュール以上の余白、実際に読み取り可能 |
+| PC幅・320px/375px相当・タブレット幅 | 横スクロールなし、入力と保存ボタンを操作可能 |
+| iOS Safari・Android Chrome | 実機で入力、表示、保存、保存画像の読み取りを確認 |
+| DevTools Network | 初期静的アセット取得後、入力・生成・保存で入力データの通信なし |
+
+公開用のサブパスをローカルで確認する場合:
+
+```sh
+pnpm exec vite build --base=/qr-maker/
+pnpm exec vite preview --base=/qr-maker/
+```
+
+プレビューURLの /qr-maker/ を開き、画面・静的アセット・QR生成・PNG保存を確認する。
+検証結果は実施環境とともにPRに記録し、未実施の実機検証は未確認と明記する。
+初回本番公開はユーザー承認後、既存の手動Pagesワークフローをmainから実行する。

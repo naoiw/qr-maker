@@ -1,9 +1,11 @@
 import { useMemo, useState } from "react";
 import { generateQr } from "./lib/qr";
 import { qrPath, QUIET_ZONE } from "./lib/qr-render";
+import { downloadQrPng } from "./lib/qr-png";
 
 export default function App() {
   const [text, setText] = useState("");
+  const [saveError, setSaveError] = useState("");
   const result = useMemo(() => generateQr(text), [text]);
   const path = useMemo(
     () => result.status === "success" ? qrPath(result.modules, result.size) : "",
@@ -12,6 +14,16 @@ export default function App() {
   const error = result.status === "too-long"
     ? "入力された文字列が長すぎるため、QRコードを生成できません。文字列を短くしてください。"
     : result.status === "error" ? "QRコードの生成に失敗しました。" : "";
+
+  function savePng() {
+    if (result.status !== "success") return;
+    setSaveError("");
+    try {
+      downloadQrPng(result.modules, result.size);
+    } catch {
+      setSaveError("PNG画像の生成に失敗しました。");
+    }
+  }
 
   return (
     <div className="page">
@@ -25,7 +37,10 @@ export default function App() {
             <textarea
               id="qr-text"
               value={text}
-              onChange={(event) => setText(event.target.value)}
+              onChange={(event) => {
+                setText(event.target.value);
+                setSaveError("");
+              }}
               placeholder="URLや任意のテキストを入力"
               aria-invalid={Boolean(error)}
               aria-describedby={error ? "qr-error" : undefined}
@@ -57,6 +72,10 @@ export default function App() {
             {result.status === "success" && (
               <p className="qr-details">Version {result.version} · {result.size} × {result.size}</p>
             )}
+            <button className="save-button" type="button" disabled={result.status !== "success"} onClick={savePng}>
+              PNGを保存
+            </button>
+            {saveError && <p className="error-message" role="alert">{saveError}</p>}
           </section>
         </div>
       </main>
