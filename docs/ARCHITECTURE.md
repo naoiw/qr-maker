@@ -1,7 +1,9 @@
 # アーキテクチャ
 
 - `src/main.tsx` — Reactのエントリポイント
-- `src/App.tsx` — 画面ルート
+- `src/App.tsx` — テキスト入力・QRプレビュー・エラー表示
+- `src/lib/qr.ts` — QR生成と容量判定（node-qrcode）
+- `src/lib/qr-render.ts` — QRモジュールからSVGパスを生成
 - `src/styles.css` — 色・余白・レイアウトの初期CSS
 - `public/` — 追加の静的ファイルを置く場合に作成する
 - `src/components/`、`src/features/`、`src/lib/` — 必要になってから作る
