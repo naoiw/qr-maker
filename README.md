@@ -1,26 +1,16 @@
-# __DISPLAY_NAME__
+# QR Maker
 
-> ここにアプリの概要を記入してください。テンプレートから新規リポジトリを作成したら、`__DISPLAY_NAME__` と公開URLのプレースホルダーを置き換えます。
+任意の文字列をブラウザ内でQRコードに変換するWebツールです。
 
 ## 公開URL
 
-| 環境 | ブランチ | URL | 状態 |
-| --- | --- | --- | --- |
-| 本番 | `main` | `https://__OWNER__.github.io/__PROJECT_NAME__/` | 未公開 |
-| 開発プレビュー（任意） | `develop` | `https://__OWNER__.github.io/__PROJECT_NAME__/develop/` | 未使用 |
-
-> **URL欄は記入例です。** GitHubの「Use this template」ではリポジトリ名・公開URLを自動置換しません。独自ドメインやCloudflare等を使う場合は公開先に合わせて編集してください。developを使用しない場合は2行目を削除してください。
-
-## 主な機能
-
-- （このアプリの主要機能を記入）
-- （必要に応じて項目を追加）
+公開予定: https://naoiw.github.io/qr-maker/ （未公開）
 
 ## 技術スタック
 
 - React 19 / TypeScript（strict）/ Vite
 - Node.js 26 / **pnpm 9.14.2**
-- ESLint / GitHub Actions / GitHub Pages（任意）
+- ESLint / GitHub Actions / GitHub Pages
 
 ## ローカル開発
 
@@ -66,19 +56,3 @@ pnpm build
 
 [MIT License](LICENSE)。アプリの公開前に著作権者・年と外部素材のライセンスを確認してください。
 
----
-
-<details>
-<summary>テンプレートから作成した直後のチェックリスト</summary>
-
-- [ ] READMEのアプリ名・概要・機能・公開URLを書き換える
-- [ ] `package.json`の`name`を変更する
-- [ ] `index.html`、`src/App.tsx`の表示名を変更する
-- [ ] LICENSEの著作権者と年を確認する
-- [ ] `pnpm install`でlockfileを更新し、`pnpm build`を確認する
-- [ ] Pagesを使う場合は Settings → Pages → Source: GitHub Actions を設定し、初回の手動デプロイを確認する
-- [ ] mainのPR必須・CI必須・force push/削除禁止のRulesetを設定する
-- [ ] 手動公開 / main自動公開 / main+developプレビューのどの運用を使うか決める（初期状態は手動）
-- [ ] GitHub側のDependabot/Dependency graph設定を確認する
-
-</details>
