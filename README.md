@@ -1,74 +1,58 @@
 # QR Maker
 
-任意の文字列をブラウザ内でQRコードに変換するWebツールです。
+任意の文字列をブラウザ内でQRコードに変換し、PNG画像として保存できるWebツールです。
 
-## 公開URL
+**公開URL:** https://naoiw.github.io/qr-maker/
 
-https://naoiw.github.io/qr-maker/
+## 使い方
 
-## 主な機能
+1. テキスト入力欄にURLや任意の文字列を入力すると、QRコードがリアルタイムで更新されます。
+2. QRコードを読み取るか、必要に応じて「PNGを保存」を押します。
+3. 文字列が容量を超えた場合はエラーが表示されます。入力を短くすると再生成されます。
 
-- 任意のテキスト・URLをリアルタイムでQRコードへ変換
-- 格納できる最小バージョンを自動選択（誤り訂正レベルL）
-- 容量超過・生成失敗時のエラー表示
-- PNG画像としてダウンロード（qr-code.png）
-- PC・スマートフォンに対応
-- ブラウザ内で処理し、入力内容を外部に送信しない
+PCでは左にQRコード、右に入力欄を表示します。スマートフォンではQRコードが上、入力欄が下になり、表示可能な高さに応じてQRサイズと入力欄を調整します。通常の縦画面では1画面で操作できる設計です。キーボード表示時や画面が極端に低い場合などはスクロールできます。端末のライト・ダーク設定にも対応します。
 
-## QRコードの仕様
+## QRコードとPNGの仕様
 
-誤り訂正レベルL、Version 1〜40からライブラリのセグメント最適化に基づき格納可能な最小バージョンを選択します。日本語・絵文字などのUnicodeはUTF-8で扱い、漢字専用モードは使用しません。格納上限を超えた場合、文字列を切り詰めずエラーを表示します。PNGは512px以上の正方形で、4モジュールの余白を設けます。
+- QR Model 2（Version 1〜40）、誤り訂正レベルL。
+- ライブラリのセグメント最適化に基づいて、格納可能な最小バージョンを選択します。
+- 日本語や絵文字などのUnicodeはUTF-8で扱い、漢字専用モードは使いません。入力を切り詰めたりURLを正規化したりしません。
+- 空入力・容量超過・生成失敗時はQRを表示せず、PNG保存を無効にします。
+- PNGは白背景・黒モジュール、4モジュールの余白、整数ピクセル/モジュールで512px以上の正方形。ファイル名は `qr-code.png` です。
+- QR生成と画像保存はブラウザ内で完結し、入力内容を外部へ送信・保存するサーバー処理や解析機能はありません。
 
-QR生成には [node-qrcode](https://github.com/soldair/node-qrcode)（MIT）を利用しています。
+QR生成には [node-qrcode](https://github.com/soldair/node-qrcode)（MIT）を使用します。
 
 ## 技術スタック
 
-- React 19 / TypeScript（strict）/ Vite
-- Node.js 26 / **pnpm 9.14.2**
-- ESLint / GitHub Actions / GitHub Pages
+React 19 / TypeScript（strict）/ Vite / Node.js 26 / pnpm 9.14.2 / ESLint / GitHub Actions / GitHub Pages
 
 ## ローカル開発
 
-```bash
+Node.js 26とpnpm 9.14.2を用意してください。
+
+```sh
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-pnpmが未インストールの場合は、最初に `npm install --global pnpm@9.14.2` などで導入してください。
+検証:
 
-変更時のチェック：
-
-```bash
+```sh
 pnpm lint
 pnpm typecheck
 pnpm test
 pnpm build
 ```
 
-依存関係を追加・更新した場合は`pnpm install`を実行し、`pnpm-lock.yaml`もコミットしてください。`package-lock.json`は使用しません。
+## 開発・公開
 
-## 公開と開発フロー
-
-- 原則`main`を本番とし、作業ブランチで開発してPRを作成します。
-- GitHub Pagesは`main`へのpush（PRのマージを含む）で自動デプロイします。手動実行も可能です。
-- mainはProtect mainによりPR・CI必須です。
-- CI・Pagesは`naoiw/.github`の共通ワークフローをSHA固定で参照します。
-- **Pagesの運用とdevelopプレビューの追加手順**は [開発・デプロイ](docs/DEVELOPMENT.md#github-pages) に記載しています。詳細なYAML例は [共通セットアップガイド](https://github.com/naoiw/.github/blob/main/standards/NEW_WEB_APP_SETUP.md) を参照してください。
-
-## 依存関係の保守
-
-- `.github/dependabot.yml` でpnpm依存とGitHub Actionsを**月次**確認します（pnpmのエコシステム名は`npm`）。
-- minor/patch更新をまとめ、major更新は個別PRで検証します。**自動マージはしません**。
-- GitHub側の`Dependency graph`、`Dependabot alerts`、`Dependabot security updates`は各リポジトリのSettingsで別途確認してください。
-- 共通workflowのSHA更新は、`naoiw/.github` のリリースを確認したうえでPRで検証します。
-
-## ドキュメント
+本番ブランチは `main` です。変更は作業ブランチからPRを作成し、必須CIを通してマージします。GitHub Pagesはmainへのpushで自動デプロイされ、手動実行も可能です。
 
 - [アーキテクチャ](docs/ARCHITECTURE.md)
-- [開発・デプロイ](docs/DEVELOPMENT.md)
+- [開発・デプロイ・検証手順](docs/DEVELOPMENT.md)
 - [共通開発規約](https://github.com/naoiw/.github)
 
 ## ライセンス
 
-[MIT License](LICENSE)。アプリの公開前に著作権者・年と外部素材のライセンスを確認してください。
-
+[MIT License](LICENSE)

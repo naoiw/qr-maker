@@ -42,3 +42,21 @@ test("capacity boundaries depend on encoding", () => {
   }
   assert.deepEqual(generateQr("😀".repeat(1000)), { status: "too-long" });
 });
+
+test("version range transitions retain the smallest fitting symbol", () => {
+  for (const [length, version] of [[230, 9], [231, 10], [1367, 26], [1368, 27]]) {
+    const input = "a".repeat(length);
+    const result = generateQr(input);
+    assert.equal(result.status, "success");
+    assert.equal(result.version, version);
+    assert.deepEqual(result.modules, create(input, { version, errorCorrectionLevel: "L" }).modules.data);
+    assert.throws(() => create(input, { version: version - 1, errorCorrectionLevel: "L" }));
+  }
+});
+
+test("a valid input generates again after an oversized input", () => {
+  assert.deepEqual(generateQr("a".repeat(2954)), { status: "too-long" });
+  const result = generateQr("hello");
+  assert.equal(result.status, "success");
+  assert.equal(result.version, 1);
+});

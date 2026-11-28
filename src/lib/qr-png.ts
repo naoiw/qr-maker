@@ -1,9 +1,9 @@
-import { QUIET_ZONE } from "./qr-render.ts";
+import { QUIET_ZONE, qrSymbolSize } from "./qr-render.ts";
 
 const MIN_IMAGE_SIZE = 512;
 
 export function pngGeometry(size: number) {
-  const totalModules = size + QUIET_ZONE * 2;
+  const totalModules = qrSymbolSize(size);
   const scale = Math.ceil(MIN_IMAGE_SIZE / totalModules);
   return { scale, width: totalModules * scale };
 }
