@@ -1,38 +1,115 @@
 :root {
-  font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN", sans-serif;
+  /* Shared site chrome: cycling-map, saizeriya-order, market-tracker. */
+  --chrome-font: Inter, "Noto Sans JP", "Hiragino Kaku Gothic ProN", Meiryo, system-ui, sans-serif;
+  --chrome-width: 1180px;
+  --chrome-gutter: 28px;
+  --chrome-header-height: 78px;
+  --chrome-brand-size: 16px;
+  --chrome-caption-size: 11px;
+  --chrome-footer-size: 12px;
+  --surface: #ffffff;
+  --border: #dbe2ea;
+  --muted: #536476;
+  --accent: #1d4ed8;
+  --brand-bg: #e8efff;
+  --footer-link: #435b78;
+
+  color-scheme: light;
+  font-family: var(--chrome-font);
   color: #17212b;
   background: #f8fafc;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
-  --page-width: 960px;
-  --space: 16px;
-  --surface: #ffffff;
-  --border: #dbe2ea;
-  --muted: #536476;
 }
+html { scrollbar-gutter: stable; }
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 0; }
 button, input, textarea { font: inherit; }
-.page { width: min(calc(100% - 2 * var(--space)), var(--page-width)); margin: auto; min-height: 100vh; display: flex; flex-direction: column; }
-.site-header, .site-footer { padding: 20px 0; }
-.site-header { border-bottom: 1px solid var(--border); }
-.site-header h1 { margin: 0; font-size: clamp(1.35rem, 3vw, 1.8rem); }
-.main-content { flex: 1; padding: 32px 0; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.page {
+  width: min(100%, var(--chrome-width));
+  margin: 0 auto;
+  padding: 0 var(--chrome-gutter);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+.site-header, .site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.site-header {
+  min-height: var(--chrome-header-height);
+  border-bottom: 1px solid var(--border);
+}
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0;
+  font-size: var(--chrome-brand-size);
+  font-weight: 800;
+  letter-spacing: .02em;
+  white-space: nowrap;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 10px;
+  color: var(--accent);
+  background: var(--brand-bg);
+}
+.header-caption {
+  color: var(--muted);
+  font-size: var(--chrome-caption-size);
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-align: right;
+}
+.main-content { flex: 1; min-width: 0; padding: 38px 0 60px; }
 .panel { border: 1px solid var(--border); border-radius: 12px; padding: 24px; background: var(--surface); }
 .panel h2 { margin-top: 0; }
 .panel p { color: var(--muted); }
-.site-footer { border-top: 1px solid var(--border); color: var(--muted); }
+.site-footer {
+  min-height: 80px;
+  padding: 28px 0 32px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: var(--chrome-footer-size);
+  font-weight: 500;
+  letter-spacing: .02em;
+}
+.site-footer a { margin-left: auto; color: var(--footer-link); text-decoration: none; white-space: nowrap; }
+.site-footer a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 600px) {
-  :root { --space: 12px; }
-  .main-content { padding: 20px 0; }
+  :root { --chrome-gutter: 17px; --chrome-header-height: 67px; }
+  .header-caption { display: none; }
+  .main-content { padding: 24px 0 40px; }
   .panel { padding: 16px; }
 }
 @media (prefers-color-scheme: dark) {
-  :root { color: #edf2f7; background: #111923; --surface: #1c2733; --border: #344454; --muted: #adbac9; }
+  :root {
+    color-scheme: dark;
+    color: #edf2f7;
+    background: #111923;
+    --surface: #1c2733;
+    --border: #344454;
+    --muted: #adbac9;
+    --accent: #93b4ff;
+    --brand-bg: #283d60;
+    --footer-link: #b6c6de;
+  }
 }
 
-.maker-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.maker-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
 .input-panel, .preview-panel { min-width: 0; }
 .panel h2 { font-size: 1rem; margin: 0 0 16px; }
 .input-panel textarea {
