@@ -4,7 +4,7 @@
 
 ## 公開URL
 
-公開予定: https://naoiw.github.io/qr-maker/ （本番公開は承認後）
+https://naoiw.github.io/qr-maker/
 
 ## 主な機能
 
@@ -50,10 +50,10 @@ pnpm build
 ## 公開と開発フロー
 
 - 原則`main`を本番とし、作業ブランチで開発してPRを作成します。
-- `develop`によるプレビューは必要なリポジトリにだけ追加します。
-- Pagesを利用する場合は **Settings → Pages → Build and deployment → GitHub Actions** を設定し、Actionsの`Deploy GitHub Pages`を手動実行してください。テンプレート自体は自動公開しません。
-- この雛形のCI・Pagesは`naoiw/.github`の共通ワークフローをSHA固定で参照します。
-- **main保護、Pagesの自動デプロイ化、developプレビューの追加手順**は [開発・デプロイ](docs/DEVELOPMENT.md#新しいリポジトリを作ったら) に記載しています。詳細なYAML例は [共通セットアップガイド](https://github.com/naoiw/.github/blob/main/standards/NEW_WEB_APP_SETUP.md) を参照してください。
+- GitHub Pagesは`main`へのpush（PRのマージを含む）で自動デプロイします。手動実行も可能です。
+- mainはProtect mainによりPR・CI必須です。
+- CI・Pagesは`naoiw/.github`の共通ワークフローをSHA固定で参照します。
+- **Pagesの運用とdevelopプレビューの追加手順**は [開発・デプロイ](docs/DEVELOPMENT.md#github-pages) に記載しています。詳細なYAML例は [共通セットアップガイド](https://github.com/naoiw/.github/blob/main/standards/NEW_WEB_APP_SETUP.md) を参照してください。
 
 ## 依存関係の保守
 
