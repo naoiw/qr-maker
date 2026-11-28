@@ -44,7 +44,7 @@ pnpm exec vite build --base=/qr-maker/
 pnpm exec vite preview --base=/qr-maker/
 ```
 
-プレビューの `/qr-maker/` を開きます。共通ワークフローの運用変更が必要な場合は [共通セットアップガイド](https://github.com/naoiw/.github/blob/main/standards/NEW_WEB_APP_SETUP.md) を参照してください。現状developプレビューはありません。
+プレビューの `/qr-maker/`（Maker）と `/qr-maker/education/`（Education）を開きます。Viteは両方のHTMLを出力します。共通ワークフローの運用変更が必要な場合は [共通セットアップガイド](https://github.com/naoiw/.github/blob/main/standards/NEW_WEB_APP_SETUP.md) を参照してください。現状developプレビューはありません。
 
 ## 回帰検証
 
@@ -61,6 +61,9 @@ pnpm exec vite preview --base=/qr-maker/
 | PC（900px以上・hover可能・fine pointer） | QR左、入力右。横スクロールなし |
 | スマホ縦画面（320×568、360×640、375×667、390×844、414×736 CSS px） | QR上、入力下。通常は1画面内。長文は入力欄内スクロール |
 | スマホ横向き、キーボード表示、エラー | 必要な縦スクロールを許容し、操作・エラーが隠れない |
+| Maker / Educationナビゲーション、Education直接アクセス・リロード | 正しいページ表示、現在位置の表示、Makerへ戻れる |
+| Educationの領域選択・入力・L/M/Q/Hの切り替え | 色分け領域、実際のQRと数値が更新される。Makerの設定には影響しない |
+| Educationのスマホ表示 | 目次・教材・表・演習が縦スクロールで利用可能 |
 | ライト/ダーク設定 | UI配色が切り替わり、QRは白背景・黒モジュール |
 | iOS Safari・Android Chrome | 入力、表示、保存、読み取りを確認 |
 | DevTools Network | 初期アセット読込後、テキスト入力・生成・PNG保存で入力データの外部送信がない |
