@@ -26,6 +26,7 @@ pnpmが未インストールの場合は、最初に `npm install --global pnpm@
 ```bash
 pnpm lint
 pnpm typecheck
+pnpm test
 pnpm build
 ```
 
