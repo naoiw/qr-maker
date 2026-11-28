@@ -158,3 +158,34 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
   .save-button { width: min(100%, 320px); }
 }
+
+/* Fit both panels into the visible mobile viewport without hiding overflow.
+   On unusually short screens or while typing, normal page scrolling is allowed. */
+@media (max-width: 899.98px), (hover: none), (pointer: coarse), (pointer: none) {
+  :root {
+    --chrome-gutter: 12px;
+    --chrome-header-height: 52px;
+    --mobile-qr-size: clamp(112px, calc(100vh - 420px), 320px);
+  }
+  @supports (height: 100dvh) {
+    :root { --mobile-qr-size: clamp(112px, calc(100dvh - 420px), 320px); }
+  }
+  html { scrollbar-gutter: auto; }
+  .site-header, .site-footer { flex-shrink: 0; }
+  .header-caption { display: none; }
+  .site-footer { min-height: 36px; padding: 8px 0; }
+  .main-content { display: flex; flex-direction: column; padding: 8px 0; }
+  .maker-grid { flex: 1; grid-template-rows: auto minmax(auto, 1fr); gap: 8px; align-items: stretch; }
+  .panel { padding: 10px; }
+  .panel h2 { margin: 0 0 6px; font-size: .9375rem; }
+  .preview-panel { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; }
+  .preview-panel h2 { grid-area: 1 / 1; margin: 0; text-align: left; }
+  .qr-details { grid-area: 1 / 2; margin: 0; font-size: .75rem; }
+  .qr-preview, .save-button, .preview-panel .error-message { grid-column: 1 / -1; }
+  .qr-preview { width: min(100%, var(--mobile-qr-size)); }
+  .save-button { width: 100%; margin: 0 auto; }
+  .preview-placeholder { margin: 0; padding: 8px; }
+  .input-panel { display: flex; flex-direction: column; }
+  .input-panel textarea { flex: 1 0 96px; min-height: 96px; resize: none; overflow: auto; }
+  .panel .error-message { margin: 6px 0 0; }
+}
