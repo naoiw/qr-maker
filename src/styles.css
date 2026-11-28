@@ -13,6 +13,7 @@
   --accent: #1d4ed8;
   --brand-bg: #e8efff;
   --footer-link: #435b78;
+  --error-ink: #b91c1c;
 
   color-scheme: light;
   font-family: var(--chrome-font);
@@ -76,7 +77,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 .main-content { flex: 1; min-width: 0; padding: 38px 0 60px; }
 .panel { border: 1px solid var(--border); border-radius: 12px; padding: 24px; background: var(--surface); }
-.panel h2 { margin-top: 0; }
 .panel p { color: var(--muted); }
 .site-footer {
   min-height: 80px;
@@ -89,12 +89,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 .site-footer a { margin-left: auto; color: var(--footer-link); text-decoration: none; white-space: nowrap; }
 .site-footer a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
-@media (max-width: 600px) {
-  :root { --chrome-gutter: 17px; --chrome-header-height: 67px; }
-  .header-caption { display: none; }
-  .main-content { padding: 24px 0 40px; }
-  .panel { padding: 16px; }
-}
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
@@ -106,6 +100,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     --accent: #93b4ff;
     --brand-bg: #283d60;
     --footer-link: #b6c6de;
+    --error-ink: #fca5a5;
   }
 }
 
@@ -125,7 +120,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 }
 .input-panel textarea:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
 .input-panel textarea[aria-invalid="true"] { border-color: #dc2626; }
-.panel .error-message { margin: 12px 0 0; color: #b91c1c; overflow-wrap: anywhere; font-size: .9rem; }
+.panel .error-message { margin: 12px 0 0; color: var(--error-ink); overflow-wrap: anywhere; font-size: .9rem; }
 .preview-panel { text-align: center; }
 .qr-preview {
   display: grid; place-items: center; width: min(100%, 256px); aspect-ratio: 1;
@@ -134,17 +129,6 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .qr-symbol { display: block; width: 100%; height: 100%; background: white; }
 .preview-placeholder { padding: 16px; font-size: .875rem; }
 .qr-details { margin: 12px 0 0; font-size: .875rem; font-variant-numeric: tabular-nums; }
-/* Start with the stacked layout. Only use side-by-side panels on wide,
-   desktop-like pointing-device environments, including avoiding landscape phones. */
-@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
-  .maker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-  .input-panel textarea { min-height: 280px; }
-  .qr-preview { width: min(100%, 320px); }
-}
-@media (prefers-color-scheme: dark) {
-  .panel .error-message { color: #fca5a5; }
-}
-
 .save-button {
   display: block; width: min(100%, 256px); min-height: 44px;
   margin: 16px auto 0; padding: 10px 16px;
@@ -155,8 +139,11 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .save-button:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
 .save-button:disabled { background: var(--surface); color: var(--muted); border-color: var(--border); cursor: not-allowed; }
 
+/* Use the two-column layout only on wide desktop-like pointing-device environments. */
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
-  .save-button { width: min(100%, 320px); }
+  .maker-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .input-panel textarea { min-height: 280px; }
+  .qr-preview, .save-button { width: min(100%, 320px); }
 }
 
 /* Fit both panels into the visible mobile viewport without hiding overflow.
