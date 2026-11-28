@@ -9,18 +9,33 @@ src/
   main.tsx                 Reactのエントリポイント
   App.tsx                  ページ外枠、入力・生成・保存状態の管理
   components/
+    SiteLayout.tsx         共通ヘッダー・フッター、ページナビゲーション
     QrPreview.tsx          QRプレビュー、バージョン表示、PNG保存ボタン
     TextInput.tsx          テキスト入力、生成エラー表示
   lib/
     qr.ts                  QR生成、最小バージョン探索、容量・エラー判定
     qr-render.ts           余白を含む寸法とSVG描画パス
     qr-png.ts              PNG寸法、Canvas描画、ブラウザ内ダウンロード
+  education/
+    main.tsx               Educationのエントリポイント
+    Education.tsx          学習本文と目次
+    StructureDemo.tsx      Version 2の実行列の領域表示
+    CapacityDemo.tsx       入力・誤り訂正レベルの比較
+    model.ts               教材データとQR生成
+    education.css          教材専用スタイル
   styles.css               共通サイト外枠、PC/スマホ、ライト/ダーク配色
 tests/
+  education.test.mjs       領域分類・教材QR・UTF-8
   qr.test.mjs              生成・容量境界・復帰
   qr-render.test.mjs       SVGパスと余白
   qr-png.test.mjs          PNG寸法、描画、ローカル保存経路
 ```
+
+## ページ構成
+
+Viteのマルチページビルドでルートの `index.html`（Maker）と `education/index.html`（Education）を個別のHTMLとして出力します。SiteLayoutのリンクはViteのBASE_URLを使用し、GitHub Pagesの `/qr-maker/` 配下でも直接アクセス・リロードできます。SPAのフォールバックは不要です。通常のページ遷移なので、Makerの未保存入力はページ間で保持しません。
+
+Educationの比較デモは独立してL/M/Q/Hを指定できます。Makerは従来通りL固定で、入力や状態を共有しません。
 
 ## データの流れ
 

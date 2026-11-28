@@ -4,6 +4,10 @@
 
 **公開URL:** https://naoiw.github.io/qr-maker/
 
+## Education
+
+[Educationページ](https://naoiw.github.io/qr-maker/education/) では、QR Model 2の構造、符号化、バージョンと容量、誤り訂正、生成・読み取りの流れを学べます。実際のQR行列の領域を強調表示したり、入力と誤り訂正レベルを変えて比較できます。ヘッダーのMaker / Educationでページを移動できます。
+
 ## 使い方
 
 1. テキスト入力欄にURLや任意の文字列を入力すると、QRコードがリアルタイムで更新されます。
