@@ -11,41 +11,15 @@ Node.js 26 / pnpm 9.14.2 を使用します。pnpmが未導入の場合は `npm 
 - PR前に `pnpm lint`、`pnpm typecheck`、`pnpm test`、`pnpm build` を実行します。
 - 依存変更後にはlockfileを更新し、CIでは `pnpm install --frozen-lockfile` を使用します。
 
-## 新しいリポジトリを作ったら
+## リポジトリ設定
 
-[naoiw/react-vite-template](https://github.com/naoiw/react-vite-template) の **Use this template → Create a new repository** で作成した後、次の順に設定します。**GitHubのRulesetsやPages設定はテンプレートから継承されません。**
-
-1. READMEの `__DISPLAY_NAME__`、`__OWNER__`、`__PROJECT_NAME__`、概要、公開URL、`package.json` のname、`index.html` のtitle、`src/App.tsx`、LICENSEの著作権者・年を実プロジェクトに変更する。
-2. Node 26 / pnpm 9.14.2で `pnpm install --frozen-lockfile`、`pnpm lint`、`pnpm typecheck`、`pnpm build` を確認する。依存を追加したときだけ `pnpm install` でlockfileを更新する。
-3. **Settings → Pages → Build and deployment → Source: GitHub Actions** を選ぶ。
-4. main向けPRなどでActions **CI** を1回成功させて、必要なStatus Check名を確認する。
-5. **Settings → Rules → Rulesets → New branch ruleset** で `main` を対象に、PR必須・Status Check必須（通常 `shared-check / validate`）・force push禁止・削除禁止を設定する。単独開発なら承認レビュー数0を検討する。
-6. **Actions → Deploy GitHub Pages → Run workflow → main** で初回公開し、`https://<owner>.github.io/<repo>/` の表示と静的アセットを確認する。
-
-保護ルールやプランによる制約、GitHub Pagesの異なる運用モードは [naoiw/.githubの新規アプリ設定ガイド](https://github.com/naoiw/.github/blob/main/standards/NEW_WEB_APP_SETUP.md) を参照してください。
+GitHub PagesのSourceはGitHub Actions。Protect main（PR必須、`shared-check / validate`必須、force push・削除禁止）を設定済みです。初回手動公開と基本動作・PNG保存の確認は完了しています。
 
 ## GitHub Pages
 
-このテンプレートは `.github/workflows/deploy-pages.yml` から、SHA固定された `naoiw/.github/.github/workflows/reusable-vite-pages.yml` を呼び出します。GitHub Pagesの初期設定が済むまでは**手動実行のみ**です。
+`.github/workflows/deploy-pages.yml` からSHA固定の共有 `reusable-vite-pages.yml` を呼び出します。mainへのpushで自動公開し、手動実行も可能です。PRの作成だけでは本番公開されません。
 
-| 運用方法 | 設定変更 | 公開先 |
-| --- | --- | --- |
-| mainのみ・手動公開（初期状態） | 変更不要。Actionsから手動実行 | `/<repo>/` |
-| mainのみ・pushで自動公開 | `deploy-pages.yml` のトリガーを変更 | `/<repo>/` |
-| main + developプレビュー | develop作成、CI対象拡大、Pages workflowを変更 | `/<repo>/` と `/<repo>/develop/` |
-
-### mainを自動デプロイにする
-
-**mainのPR必須・CI必須を設定した後**、`.github/workflows/deploy-pages.yml` の `on` を次へ変更します。他の `permissions`、`jobs`、SHA、pnpmの入力値はそのままです。
-
-```yaml
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
-```
-
-マージ後のmainへのpushで再デプロイします。PRを開いただけでは本番公開されません。
+公開先: https://naoiw.github.io/qr-maker/
 
 ### developプレビューを追加する
 
@@ -108,4 +82,4 @@ pnpm exec vite preview --base=/qr-maker/
 
 プレビューURLの /qr-maker/ を開き、画面・静的アセット・QR生成・PNG保存を確認する。
 検証結果は実施環境とともにPRに記録し、未実施の実機検証は未確認と明記する。
-初回本番公開はユーザー承認後、既存の手動Pagesワークフローをmainから実行する。
+mainにマージした後、Deploy GitHub Pagesの実行結果と公開URLを確認する。必要に応じてmainから手動実行できる。
