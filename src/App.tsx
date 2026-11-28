@@ -41,22 +41,6 @@ export default function App() {
       </header>
       <main className="main-content">
         <div className="maker-grid">
-          <section className="panel input-panel" aria-labelledby="input-heading">
-            <h2 id="input-heading"><label htmlFor="qr-text">テキスト入力</label></h2>
-            <textarea
-              id="qr-text"
-              value={text}
-              onChange={(event) => {
-                setText(event.target.value);
-                setSaveError("");
-              }}
-              placeholder="URLや任意のテキストを入力"
-              aria-invalid={Boolean(error)}
-              aria-describedby={error ? "qr-error" : undefined}
-              spellCheck={false}
-            />
-            {error && <p className="error-message" id="qr-error" role="alert">{error}</p>}
-          </section>
           <section className="panel preview-panel" aria-labelledby="preview-heading">
             <h2 id="preview-heading">QRコード</h2>
             <div className="qr-preview">
@@ -85,6 +69,22 @@ export default function App() {
               PNGを保存
             </button>
             {saveError && <p className="error-message" role="alert">{saveError}</p>}
+          </section>
+          <section className="panel input-panel" aria-labelledby="input-heading">
+            <h2 id="input-heading"><label htmlFor="qr-text">テキスト入力</label></h2>
+            <textarea
+              id="qr-text"
+              value={text}
+              onChange={(event) => {
+                setText(event.target.value);
+                setSaveError("");
+              }}
+              placeholder="URLや任意のテキストを入力"
+              aria-invalid={Boolean(error)}
+              aria-describedby={error ? "qr-error" : undefined}
+              spellCheck={false}
+            />
+            {error && <p className="error-message" id="qr-error" role="alert">{error}</p>}
           </section>
         </div>
       </main>
